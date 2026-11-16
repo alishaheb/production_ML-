@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/raw/
+models/
+logs/
+mlruns/
+mlflow.db
+reports/drift*.json

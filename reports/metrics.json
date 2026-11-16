@@ -1,0 +1,366 @@
+{
+  "project": "telco-churn",
+  "seed": 42,
+  "metadata": {
+    "model_version": "telco-churn-20261116-e36adf43",
+    "trained_at": "2026-11-16T02:17:42Z",
+    "champion": "logreg",
+    "git_commit": null,
+    "data_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "versions": {
+      "python": "3.13.18",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "shap": "0.54.1"
+    }
+  },
+  "data": {
+    "n_rows": 7043,
+    "positive_rate": 0.2653698707936959,
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "n_train": 4225,
+    "n_val": 1409,
+    "n_test": 1409
+  },
+  "candidates": {
+    "logreg": {
+      "best_params": {
+        "C": 1.0
+      },
+      "cv_log_loss_mean": 0.41423165926924976,
+      "cv_log_loss_se": 0.006638611769880799,
+      "cv_roc_auc_mean": 0.8482167132319658
+    },
+    "lightgbm": {
+      "best_params": {
+        "colsample_bytree": 0.7361074625809747,
+        "learning_rate": 0.014308552498147852,
+        "min_child_samples": 87,
+        "n_estimators": 742,
+        "num_leaves": 4,
+        "reg_lambda": 3.2325187912825033,
+        "subsample": 0.6943939678995823
+      },
+      "cv_log_loss_mean": 0.41091691915284834,
+      "cv_log_loss_se": 0.0066493818096607996,
+      "cv_roc_auc_mean": 0.8503948954414241
+    }
+  },
+  "champion": {
+    "name": "logreg",
+    "reason": "simpler model; its CV log loss 0.4142 is within 1 SE of the best (lightgbm: 0.4109 + 0.0066)"
+  },
+  "threshold": {
+    "value": 0.3821,
+    "policy": "max_f1"
+  },
+  "evaluation": {
+    "n_bootstrap": 2000,
+    "ci": 0.95
+  },
+  "test": {
+    "models": {
+      "logreg": {
+        "roc_auc": {
+          "value": 0.8427652483918469,
+          "ci_low": 0.8224789854771962,
+          "ci_high": 0.8648974225652669
+        },
+        "pr_auc": {
+          "value": 0.6337547111350025,
+          "ci_low": 0.5812419656260545,
+          "ci_high": 0.687871187287523
+        },
+        "log_loss": {
+          "value": 0.4198137951316152,
+          "ci_low": 0.3914276379858805,
+          "ci_high": 0.4476944314797876
+        },
+        "brier": {
+          "value": 0.13775858219854983,
+          "ci_low": 0.12751260046520235,
+          "ci_high": 0.1474498147381398
+        },
+        "ece": {
+          "value": 0.020678006243242793,
+          "ci_low": 0.01773234690600685,
+          "ci_high": 0.04726549398110173
+        },
+        "precision": {
+          "value": 0.5638766519823789,
+          "ci_low": 0.5196294135853908,
+          "ci_high": 0.609443028899718
+        },
+        "recall": {
+          "value": 0.6844919786096256,
+          "ci_low": 0.6399801136363636,
+          "ci_high": 0.7328463095047283
+        },
+        "f1": {
+          "value": 0.6183574879227054,
+          "ci_low": 0.5804833817768229,
+          "ci_high": 0.6581176169811074
+        },
+        "accuracy": {
+          "value": 0.7757274662881476,
+          "ci_low": 0.7558374733853798,
+          "ci_high": 0.7984386089425124
+        }
+      },
+      "lightgbm": {
+        "roc_auc": {
+          "value": 0.8491552352166163,
+          "ci_low": 0.8285032293589589,
+          "ci_high": 0.8702311319838051
+        },
+        "pr_auc": {
+          "value": 0.6629523647809563,
+          "ci_low": 0.6119949795839837,
+          "ci_high": 0.7170517548711772
+        },
+        "log_loss": {
+          "value": 0.4124210118472687,
+          "ci_low": 0.3839323183221715,
+          "ci_high": 0.43991049330023363
+        },
+        "brier": {
+          "value": 0.13427816764672654,
+          "ci_low": 0.1237120714223123,
+          "ci_high": 0.1442986951972423
+        },
+        "ece": {
+          "value": 0.03117187403111019,
+          "ci_low": 0.01980317316228959,
+          "ci_high": 0.05116020390708829
+        },
+        "precision": {
+          "value": 0.5950226244343891,
+          "ci_low": 0.5484545612037817,
+          "ci_high": 0.6403533412182141
+        },
+        "recall": {
+          "value": 0.7032085561497327,
+          "ci_low": 0.6559924050632912,
+          "ci_high": 0.751412832929782
+        },
+        "f1": {
+          "value": 0.6446078431372549,
+          "ci_low": 0.6065817934035158,
+          "ci_high": 0.6826420330071563
+        },
+        "accuracy": {
+          "value": 0.794180269694819,
+          "ci_low": 0.7735982966643009,
+          "ci_high": 0.815471965933286
+        }
+      }
+    },
+    "paired_difference": {
+      "logreg minus lightgbm": {
+        "roc_auc": {
+          "value": -0.006389986824769434,
+          "ci_low": -0.012752098867834672,
+          "ci_high": 0.0002527554389826731
+        },
+        "pr_auc": {
+          "value": -0.029197653645953836,
+          "ci_low": -0.047183556372784964,
+          "ci_high": -0.011334135172852245
+        },
+        "log_loss": {
+          "value": 0.007392783284346505,
+          "ci_low": -0.000497940566603623,
+          "ci_high": 0.015208861775244845
+        },
+        "brier": {
+          "value": 0.0034804145518232965,
+          "ci_low": 0.000561224695406106,
+          "ci_high": 0.006471845794755024
+        }
+      }
+    },
+    "prevalence_baseline": {
+      "pr_auc": 0.2654364797728886,
+      "log_loss": 0.5786668716736689,
+      "brier": 0.19497996730765565
+    },
+    "confusion_at_threshold": {
+      "tp": 256,
+      "fp": 198,
+      "fn": 118,
+      "tn": 837
+    },
+    "slices": [
+      {
+        "feature": "gender",
+        "value": "Female",
+        "n": 687,
+        "positive_rate": 0.28093158660844253,
+        "roc_auc": {
+          "value": 0.8393887268989533,
+          "ci_low": 0.8062089180300132,
+          "ci_high": 0.8687566379878119
+        },
+        "recall": {
+          "value": 0.6839378238341969,
+          "ci_low": 0.6166645077720208,
+          "ci_high": 0.7488662790697674
+        }
+      },
+      {
+        "feature": "gender",
+        "value": "Male",
+        "n": 722,
+        "positive_rate": 0.25069252077562326,
+        "roc_auc": {
+          "value": 0.846457858886245,
+          "ci_low": 0.8171620609747986,
+          "ci_high": 0.8746473408791872
+        },
+        "recall": {
+          "value": 0.6850828729281768,
+          "ci_low": 0.6153743315508022,
+          "ci_high": 0.7515417057169633
+        }
+      },
+      {
+        "feature": "SeniorCitizen",
+        "value": "0.0",
+        "n": 1187,
+        "positive_rate": 0.2325189553496209,
+        "roc_auc": {
+          "value": 0.8428466886205634,
+          "ci_low": 0.8199533861075987,
+          "ci_high": 0.8637216569519962
+        },
+        "recall": {
+          "value": 0.644927536231884,
+          "ci_low": 0.5917602996254682,
+          "ci_high": 0.6996737252069846
+        }
+      },
+      {
+        "feature": "SeniorCitizen",
+        "value": "1.0",
+        "n": 222,
+        "positive_rate": 0.44144144144144143,
+        "roc_auc": {
+          "value": 0.783245556287031,
+          "ci_low": 0.7243569968106666,
+          "ci_high": 0.8409730214549587
+        },
+        "recall": {
+          "value": 0.7959183673469388,
+          "ci_low": 0.7191011235955056,
+          "ci_high": 0.8750694444444443
+        }
+      }
+    ]
+  },
+  "explainability": {
+    "explainer": "LinearExplainer (background = training mean)",
+    "n_rows": 1409,
+    "base_value_log_odds": -1.7501746249725487,
+    "max_additivity_error": 1.7763568394002505e-15,
+    "spearman_vs_permutation": 0.9192982456140351,
+    "importance": [
+      {
+        "feature": "tenure",
+        "mean_abs_shap": 1.1492503587839142,
+        "permutation_importance": 0.21517545572899616
+      },
+      {
+        "feature": "Contract",
+        "mean_abs_shap": 0.5744785588312805,
+        "permutation_importance": 0.04116776515216899
+      },
+      {
+        "feature": "InternetService",
+        "mean_abs_shap": 0.4761857366089307,
+        "permutation_importance": 0.027903070589135652
+      },
+      {
+        "feature": "TotalCharges",
+        "mean_abs_shap": 0.4660613123998253,
+        "permutation_importance": 0.03271279799397408
+      },
+      {
+        "feature": "MonthlyCharges",
+        "mean_abs_shap": 0.2751358439623029,
+        "permutation_importance": 0.01713524572800949
+      },
+      {
+        "feature": "OnlineSecurity",
+        "mean_abs_shap": 0.18921855481906155,
+        "permutation_importance": 0.002099212627425695
+      },
+      {
+        "feature": "StreamingTV",
+        "mean_abs_shap": 0.1840884923303352,
+        "permutation_importance": 0.0021634805387569676
+      },
+      {
+        "feature": "MultipleLines",
+        "mean_abs_shap": 0.18247207362846007,
+        "permutation_importance": 0.0015915932366758645
+      },
+      {
+        "feature": "TechSupport",
+        "mean_abs_shap": 0.17530309737894817,
+        "permutation_importance": 0.001921526659444378
+      },
+      {
+        "feature": "PaperlessBilling",
+        "mean_abs_shap": 0.15418837909973607,
+        "permutation_importance": 0.0011380148556988656
+      },
+      {
+        "feature": "StreamingMovies",
+        "mean_abs_shap": 0.1509975020503377,
+        "permutation_importance": 0.0012209191259982821
+      },
+      {
+        "feature": "PaymentMethod",
+        "mean_abs_shap": 0.14896223788274515,
+        "permutation_importance": 0.0008340850913380104
+      },
+      {
+        "feature": "OnlineBackup",
+        "mean_abs_shap": 0.09784232858557071,
+        "permutation_importance": 0.0005302773317481357
+      },
+      {
+        "feature": "Dependents",
+        "mean_abs_shap": 0.09583447349714021,
+        "permutation_importance": -5.138496849765861e-05
+      },
+      {
+        "feature": "DeviceProtection",
+        "mean_abs_shap": 0.0739199985313532,
+        "permutation_importance": -1.1907943468686399e-05
+      },
+      {
+        "feature": "SeniorCitizen",
+        "mean_abs_shap": 0.04330837991766554,
+        "permutation_importance": 0.0011469461182386231
+      },
+      {
+        "feature": "PhoneService",
+        "mean_abs_shap": 0.036686215462164704,
+        "permutation_importance": 0.0005884887344609236
+      },
+      {
+        "feature": "gender",
+        "mean_abs_shap": 0.023684129800666615,
+        "permutation_importance": 0.0002931781174516146
+      },
+      {
+        "feature": "Partner",
+        "mean_abs_shap": 0.008401203005738031,
+        "permutation_importance": 2.940519099240424e-05
+      }
+    ]
+  }
+}

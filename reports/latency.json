@@ -1,0 +1,14 @@
+{
+  "n_requests": 500,
+  "rows_per_request": 1,
+  "/predict": {
+    "p50_ms": 21.7,
+    "p95_ms": 26.4,
+    "p99_ms": 31.05
+  },
+  "/explain": {
+    "p50_ms": 30.62,
+    "p95_ms": 42.55,
+    "p99_ms": 47.7
+  }
+}
