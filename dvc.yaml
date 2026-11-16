@@ -1,0 +1,51 @@
+# Data and pipeline versioning with DVC (https://dvc.org). Optional.
+#   pip install dvc && dvc init && dvc repro
+# DVC runs a stage again only if its code, config, or data changed.
+stages:
+  train:
+    cmd: python -m churn_ml.train --config configs/config.yaml
+    deps:
+      - configs/config.yaml
+      - data/raw/telco_churn.csv
+      - src/churn_ml
+    outs:
+      - models/model_bundle.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false
+  robustness:
+    cmd: python -m churn_ml.robustness --repeats 10
+    deps:
+      - configs/config.yaml
+      - data/raw/telco_churn.csv
+      - src/churn_ml
+    metrics:
+      - reports/robustness.json:
+          cache: false
+  survival:
+    cmd: python -m churn_ml.survival
+    deps:
+      - configs/config.yaml
+      - data/raw/telco_churn.csv
+      - src/churn_ml/survival.py
+    metrics:
+      - reports/survival.json:
+          cache: false
+  campaign:
+    cmd: python scripts/make_telco_campaign.py
+    deps:
+      - data/raw/telco_churn.csv
+      - scripts/make_telco_campaign.py
+    outs:
+      - data/telco_campaign.csv
+  uplift:
+    cmd: python -m churn_ml.uplift --gate
+    deps:
+      - configs/config.yaml
+      - data/telco_campaign.csv
+      - src/churn_ml/uplift.py
+    outs:
+      - models/uplift_bundle.joblib
+    metrics:
+      - reports/uplift.json:
+          cache: false

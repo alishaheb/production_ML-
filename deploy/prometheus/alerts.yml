@@ -1,0 +1,45 @@
+# Prometheus alert rules for the metrics that the API exports at /metrics.
+# The limits are starting values. Set them from your own traffic.
+groups:
+  - name: churn-ml
+    rules:
+      - alert: ChurnMlHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{path=~"/predict|/explain|/decide",status=~"5.."}[5m]))
+            / sum(rate(http_requests_total{path=~"/predict|/explain|/decide"}[5m])) > 0.01
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: More than 1% of model requests fail.
+      - alert: ChurnMlSlowRequests
+        expr: |
+          histogram_quantile(0.95, sum by (le, path)
+            (rate(http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: p95 latency is more than 0.5 s on {{ $labels.path }}.
+      - alert: ChurnMlManyUncertainPredictions
+        # Training value: approximately 25% of rows have both classes in the conformal set.
+        expr: |
+          sum(rate(prediction_set_both_classes_total[6h]))
+            / sum(rate(prediction_probability_count[6h])) > 0.40
+        for: 1h
+        labels: {severity: ticket}
+        annotations:
+          summary: The model is not sure for more than 40% of rows. Possible data drift.
+      - alert: ChurnMlOfferRateChanged
+        # Training value: the profit rule gives an offer to approximately 32% of customers.
+        expr: |
+          sum(rate(decisions_total{decision="offer"}[6h]))
+            / sum(rate(decisions_total[6h])) > 0.50
+        for: 1h
+        labels: {severity: ticket}
+        annotations:
+          summary: More than 50% of decisions are "offer". Check the inputs and the cost.
+      - alert: ChurnMlNoTraffic
+        expr: sum(rate(http_requests_total{path="/predict"}[30m])) == 0
+        for: 2h
+        labels: {severity: ticket}
+        annotations:
+          summary: No prediction requests for 2 hours.

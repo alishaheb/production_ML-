@@ -1,0 +1,184 @@
+{
+  "project": "telco-churn",
+  "metadata": {
+    "model_version": "telco-churn-uplift-20261116-3c7724fc",
+    "trained_at": "2026-11-16T21:53:26Z",
+    "data_sha256": "bfb4845a162b40c9dfa88f496187bb5158c21bb1998719a784a459b14b4e3eb3",
+    "simulated_effect": true
+  },
+  "method": "T-learner (LightGBM), 5-fold cross-fitting",
+  "evaluation": {
+    "n": 7043,
+    "treated_fraction": 0.49765724833167685,
+    "outcome_rate_control": 0.2676653476540418,
+    "outcome_rate_treated": 0.19315263908701855,
+    "average_benefit": 0.0745127085670233,
+    "business_inputs": {
+      "value": 500.0,
+      "cost": 50.0,
+      "break_even_benefit": 0.1
+    },
+    "qini": {
+      "uplift_model": {
+        "value": 0.02154130510875264,
+        "ci_low": 0.015900079469246604,
+        "ci_high": 0.027273398052904817
+      },
+      "churn_risk_score": {
+        "value": 0.022085227120434103,
+        "ci_low": 0.016799989174766404,
+        "ci_high": 0.02766685267954974
+      },
+      "random": {
+        "value": -0.005967917881645623,
+        "ci_low": -0.011543729345569421,
+        "ci_high": -1.8476208048230547e-05
+      }
+    },
+    "qini_uplift_minus_naive": {
+      "value": -0.0005439220116814636,
+      "ci_low": -0.004370455160358999,
+      "ci_high": 0.003825711500078871
+    },
+    "profit_gain_per_1000_vs_no_offers": {
+      "offer_to_all": {
+        "value": -12743.64571648846,
+        "fraction_targeted": 1.0,
+        "ci_low": -22757.194296149803,
+        "ci_high": -3219.5925923427285
+      },
+      "top_30%_by_churn_risk_score": {
+        "value": 15239.312700749679,
+        "fraction_targeted": 0.3000141984949595,
+        "ci_low": 7785.333352017089,
+        "ci_high": 22693.962452289645
+      },
+      "top_30%_by_uplift": {
+        "value": 12338.934194232423,
+        "fraction_targeted": 0.3000141984949595,
+        "ci_low": 5898.59560795993,
+        "ci_high": 18896.754700735462
+      },
+      "uplift_profit_rule": {
+        "value": 11974.40247292576,
+        "fraction_targeted": 0.3169104074968053,
+        "ci_low": 5409.995369875161,
+        "ci_high": 18795.941427299662
+      },
+      "oracle_true_effect": {
+        "value": 27390.999785937995,
+        "fraction_targeted": 0.2349850915802925,
+        "ci_low": 18727.37908715664,
+        "ci_high": 35812.935085153695
+      }
+    },
+    "profit_rule_minus_naive_per_1000": {
+      "value": -3264.910227823919,
+      "ci_low": -8344.189240967835,
+      "ci_high": 2024.8984649897448
+    },
+    "correlation_with_true_effect": {
+      "uplift_model": 0.5185031625446817,
+      "churn_risk_score": 0.4618564374820307
+    }
+  },
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "Qini of uplift model: lower end of interval > 0",
+        "value": 0.015900079469246604,
+        "passed": true
+      },
+      {
+        "check": "Profit gain of the rule vs no offers: lower end of interval > 0",
+        "value": 5409.995369875161,
+        "passed": true
+      }
+    ]
+  },
+  "explainability": {
+    "units": "probability",
+    "base_value": 0.07472217519941438,
+    "n_rows": 300,
+    "max_additivity_error": 1.6317413586985907e-08,
+    "importance": [
+      {
+        "feature": "Contract",
+        "mean_abs_shap": 0.07166160902186985
+      },
+      {
+        "feature": "tenure",
+        "mean_abs_shap": 0.026132415967626308
+      },
+      {
+        "feature": "TechSupport",
+        "mean_abs_shap": 0.015525389908261744
+      },
+      {
+        "feature": "OnlineSecurity",
+        "mean_abs_shap": 0.013375497816283716
+      },
+      {
+        "feature": "MonthlyCharges",
+        "mean_abs_shap": 0.012925183592651605
+      },
+      {
+        "feature": "TotalCharges",
+        "mean_abs_shap": 0.01060366629900652
+      },
+      {
+        "feature": "InternetService",
+        "mean_abs_shap": 0.008796779482343227
+      },
+      {
+        "feature": "PaymentMethod",
+        "mean_abs_shap": 0.007583012984257529
+      },
+      {
+        "feature": "MultipleLines",
+        "mean_abs_shap": 0.005019283474627407
+      },
+      {
+        "feature": "StreamingMovies",
+        "mean_abs_shap": 0.004936557609462547
+      },
+      {
+        "feature": "PaperlessBilling",
+        "mean_abs_shap": 0.004887087880928794
+      },
+      {
+        "feature": "DeviceProtection",
+        "mean_abs_shap": 0.003963770308281127
+      },
+      {
+        "feature": "SeniorCitizen",
+        "mean_abs_shap": 0.003917442146721467
+      },
+      {
+        "feature": "PhoneService",
+        "mean_abs_shap": 0.003183963923153903
+      },
+      {
+        "feature": "OnlineBackup",
+        "mean_abs_shap": 0.0030371154441564538
+      },
+      {
+        "feature": "StreamingTV",
+        "mean_abs_shap": 0.002064498727954793
+      },
+      {
+        "feature": "Partner",
+        "mean_abs_shap": 0.001504486232567117
+      },
+      {
+        "feature": "gender",
+        "mean_abs_shap": 0.0013511311630096923
+      },
+      {
+        "feature": "Dependents",
+        "mean_abs_shap": 0.0012576933231851703
+      }
+    ]
+  }
+}

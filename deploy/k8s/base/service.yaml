@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: churn-ml
+  labels: {app: churn-ml}
+spec:
+  selector: {app: churn-ml}
+  ports:
+    - {name: http, port: 80, targetPort: http}

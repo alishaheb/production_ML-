@@ -1,0 +1,64 @@
+{
+  "model": "Cox proportional hazards (ridge)",
+  "duration_column": "tenure",
+  "excluded_features": [
+    "TotalCharges",
+    "tenure"
+  ],
+  "n_fit": 5634,
+  "n_test": 1409,
+  "event_rate_test": 0.2654364797728886,
+  "c_index": {
+    "value": 0.8549316620226057,
+    "ci_low": 0.8394879629590611,
+    "ci_high": 0.8702488493510582
+  },
+  "survival_at_horizon": {
+    "12.0": {
+      "mean_survival_all": 0.8286805130684874,
+      "low_risk_third": 0.9929325033948158,
+      "middle_third": 0.8998129728156038,
+      "high_risk_third": 0.5934474086540789
+    },
+    "24.0": {
+      "mean_survival_all": 0.7544626753173154,
+      "low_risk_third": 0.9883276416777812,
+      "middle_third": 0.8413167241270143,
+      "high_risk_third": 0.43392845599568186
+    }
+  },
+  "largest_hazard_ratios": [
+    {
+      "feature": "cat__Contract_Two year",
+      "hazard_ratio": 0.041072236709166154
+    },
+    {
+      "feature": "cat__Contract_One year",
+      "hazard_ratio": 0.19183345550438985
+    },
+    {
+      "feature": "cat__InternetService_Fiber optic",
+      "hazard_ratio": 2.7170987745560073
+    },
+    {
+      "feature": "num__MonthlyCharges",
+      "hazard_ratio": 0.4764554397785297
+    },
+    {
+      "feature": "cat__PaymentMethod_Electronic check",
+      "hazard_ratio": 1.8411145471482815
+    },
+    {
+      "feature": "cat__PaymentMethod_Mailed check",
+      "hazard_ratio": 1.8375856375851072
+    },
+    {
+      "feature": "cat__OnlineBackup_Yes",
+      "hazard_ratio": 0.568565783590267
+    },
+    {
+      "feature": "cat__OnlineSecurity_Yes",
+      "hazard_ratio": 0.5929233584980038
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "repeats": 10,
+  "lightgbm_iter": 10,
+  "split_strategy": "random",
+  "metrics": {
+    "logreg": {
+      "roc_auc": {
+        "mean": 0.8431586969438631,
+        "sd": 0.013510396929320597,
+        "min": 0.8245705133173165,
+        "max": 0.8655919811930042
+      },
+      "pr_auc": {
+        "mean": 0.6451017041401151,
+        "sd": 0.03074332722904596,
+        "min": 0.6039606035441598,
+        "max": 0.6910358539427957
+      },
+      "log_loss": {
+        "mean": 0.420439779286706,
+        "sd": 0.015297906497785396,
+        "min": 0.39359477922924185,
+        "max": 0.4430735968322362
+      },
+      "brier": {
+        "mean": 0.13641440240230107,
+        "sd": 0.005484979171642414,
+        "min": 0.1279517679785747,
+        "max": 0.14430256818778975
+      }
+    },
+    "lightgbm": {
+      "roc_auc": {
+        "mean": 0.8463757782427859,
+        "sd": 0.013352137644084154,
+        "min": 0.8293588054457619,
+        "max": 0.8685344493528635
+      },
+      "pr_auc": {
+        "mean": 0.6547209735236181,
+        "sd": 0.029874013440893424,
+        "min": 0.6094746441927295,
+        "max": 0.6953503244845237
+      },
+      "log_loss": {
+        "mean": 0.4169786695843907,
+        "sd": 0.014386859410359708,
+        "min": 0.38989154228647105,
+        "max": 0.4337317240239707
+      },
+      "brier": {
+        "mean": 0.13536089847208602,
+        "sd": 0.00557309371675732,
+        "min": 0.12666938892716656,
+        "max": 0.1440393456306201
+      }
+    }
+  },
+  "difference_lightgbm_minus_logreg": {
+    "roc_auc": {
+      "mean": 0.0032170812989227525,
+      "sd": 0.00347830872663476,
+      "min": -0.0011263530445115855,
+      "max": 0.009368622284223416,
+      "fraction_positive": 0.9
+    },
+    "pr_auc": {
+      "mean": 0.009619269383502849,
+      "sd": 0.012046252151035799,
+      "min": -0.004153641495208915,
+      "max": 0.029374344152275356,
+      "fraction_positive": 0.7
+    },
+    "log_loss": {
+      "mean": -0.003461109702315329,
+      "sd": 0.006748966118907965,
+      "min": -0.014340864462557501,
+      "max": 0.008296923360017916,
+      "fraction_positive": 0.3
+    },
+    "brier": {
+      "mean": -0.001053503930215033,
+      "sd": 0.0018803799094483857,
+      "min": -0.004016036446380128,
+      "max": 0.0014789169020843762,
+      "fraction_positive": 0.4
+    }
+  },
+  "champion_counts": {
+    "logreg": 7,
+    "lightgbm": 3
+  },
+  "shap_stability": {
+    "logreg": {
+      "mean_pairwise_spearman": 0.8448343079922026,
+      "min_pairwise_spearman": 0.6807017543859648,
+      "top_feature_counts": {
+        "tenure": 10
+      },
+      "features": [
+        {
+          "feature": "tenure",
+          "mean_rank": 1.0,
+          "rank_min": 1,
+          "rank_max": 1,
+          "mean_abs_shap": 1.1242071982422135,
+          "cv_percent": 21.571897450146054
+        },
+        {
+          "feature": "Contract",
+          "mean_rank": 2.3,
+          "rank_min": 2,
+          "rank_max": 3,
+          "mean_abs_shap": 0.49643243723686714,
+          "cv_percent": 8.519024289964246
+        },
+        {
+          "feature": "InternetService",
+          "mean_rank": 3.6,
+          "rank_min": 3,
+          "rank_max": 5,
+          "mean_abs_shap": 0.30390581822493523,
+          "cv_percent": 22.12496127154711
+        },
+        {
+          "feature": "TotalCharges",
+          "mean_rank": 4.2,
+          "rank_min": 2,
+          "rank_max": 10,
+          "mean_abs_shap": 0.4206309849427198,
+          "cv_percent": 57.36686817376563
+        },
+        {
+          "feature": "OnlineSecurity",
+          "mean_rank": 6.0,
+          "rank_min": 4,
+          "rank_max": 9,
+          "mean_abs_shap": 0.1847295119326628,
+          "cv_percent": 12.775257793867745
+        },
+        {
+          "feature": "TechSupport",
+          "mean_rank": 7.0,
+          "rank_min": 5,
+          "rank_max": 11,
+          "mean_abs_shap": 0.16942642824238935,
+          "cv_percent": 16.7468895818541
+        },
+        {
+          "feature": "PaperlessBilling",
+          "mean_rank": 7.0,
+          "rank_min": 4,
+          "rank_max": 9,
+          "mean_abs_shap": 0.16545802067726234,
+          "cv_percent": 14.301741161321457
+        },
+        {
+          "feature": "PaymentMethod",
+          "mean_rank": 7.5,
+          "rank_min": 6,
+          "rank_max": 10,
+          "mean_abs_shap": 0.1590379489629793,
+          "cv_percent": 15.36292934463803
+        },
+        {
+          "feature": "MultipleLines",
+          "mean_rank": 9.7,
+          "rank_min": 7,
+          "rank_max": 14,
+          "mean_abs_shap": 0.12552602200603924,
+          "cv_percent": 33.285610149115044
+        },
+        {
+          "feature": "MonthlyCharges",
+          "mean_rank": 10.0,
+          "rank_min": 4,
+          "rank_max": 19,
+          "mean_abs_shap": 0.13347878430241347,
+          "cv_percent": 66.31310179223328
+        },
+        {
+          "feature": "OnlineBackup",
+          "mean_rank": 12.0,
+          "rank_min": 8,
+          "rank_max": 15,
+          "mean_abs_shap": 0.09345175909365896,
+          "cv_percent": 32.97911541653983
+        },
+        {
+          "feature": "StreamingTV",
+          "mean_rank": 12.2,
+          "rank_min": 9,
+          "rank_max": 17,
+          "mean_abs_shap": 0.08625349930109416,
+          "cv_percent": 34.06587921255011
+        },
+        {
+          "feature": "Dependents",
+          "mean_rank": 13.0,
+          "rank_min": 10,
+          "rank_max": 17,
+          "mean_abs_shap": 0.0827465763953114,
+          "cv_percent": 39.26716072740238
+        },
+        {
+          "feature": "StreamingMovies",
+          "mean_rank": 13.3,
+          "rank_min": 10,
+          "rank_max": 18,
+          "mean_abs_shap": 0.07656716186547669,
+          "cv_percent": 36.26268588898585
+        },
+        {
+          "feature": "SeniorCitizen",
+          "mean_rank": 14.3,
+          "rank_min": 11,
+          "rank_max": 17,
+          "mean_abs_shap": 0.06551418328471567,
+          "cv_percent": 18.54811429363265
+        },
+        {
+          "feature": "PhoneService",
+          "mean_rank": 15.2,
+          "rank_min": 13,
+          "rank_max": 17,
+          "mean_abs_shap": 0.05460071800050401,
+          "cv_percent": 30.945648794266052
+        },
+        {
+          "feature": "DeviceProtection",
+          "mean_rank": 15.9,
+          "rank_min": 14,
+          "rank_max": 18,
+          "mean_abs_shap": 0.05210951877515679,
+          "cv_percent": 27.70620987870507
+        },
+        {
+          "feature": "Partner",
+          "mean_rank": 17.1,
+          "rank_min": 13,
+          "rank_max": 19,
+          "mean_abs_shap": 0.03411528549597396,
+          "cv_percent": 60.32778974743555
+        },
+        {
+          "feature": "gender",
+          "mean_rank": 18.7,
+          "rank_min": 18,
+          "rank_max": 19,
+          "mean_abs_shap": 0.01475240935458077,
+          "cv_percent": 53.90978324174491
+        }
+      ]
+    },
+    "lightgbm": {
+      "mean_pairwise_spearman": 0.9096686159844054,
+      "min_pairwise_spearman": 0.7964912280701755,
+      "top_feature_counts": {
+        "Contract": 10
+      },
+      "features": [
+        {
+          "feature": "Contract",
+          "mean_rank": 1.0,
+          "rank_min": 1,
+          "rank_max": 1,
+          "mean_abs_shap": 0.7783262024544697,
+          "cv_percent": 9.387359432293591
+        },
+        {
+          "feature": "tenure",
+          "mean_rank": 2.0,
+          "rank_min": 2,
+          "rank_max": 2,
+          "mean_abs_shap": 0.33309704004081286,
+          "cv_percent": 17.20667641547949
+        },
+        {
+          "feature": "InternetService",
+          "mean_rank": 4.2,
+          "rank_min": 3,
+          "rank_max": 6,
+          "mean_abs_shap": 0.22169351568343626,
+          "cv_percent": 13.239131981306063
+        },
+        {
+          "feature": "OnlineSecurity",
+          "mean_rank": 4.3,
+          "rank_min": 3,
+          "rank_max": 8,
+          "mean_abs_shap": 0.22043867990917204,
+          "cv_percent": 24.43262493525737
+        },
+        {
+          "feature": "MonthlyCharges",
+          "mean_rank": 4.4,
+          "rank_min": 3,
+          "rank_max": 6,
+          "mean_abs_shap": 0.222273647396189,
+          "cv_percent": 18.56927763367632
+        },
+        {
+          "feature": "TechSupport",
+          "mean_rank": 6.4,
+          "rank_min": 4,
+          "rank_max": 11,
+          "mean_abs_shap": 0.15991067063593145,
+          "cv_percent": 36.003561574434876
+        },
+        {
+          "feature": "TotalCharges",
+          "mean_rank": 7.2,
+          "rank_min": 6,
+          "rank_max": 8,
+          "mean_abs_shap": 0.1436430577036755,
+          "cv_percent": 22.97628743193589
+        },
+        {
+          "feature": "PaymentMethod",
+          "mean_rank": 7.5,
+          "rank_min": 4,
+          "rank_max": 9,
+          "mean_abs_shap": 0.14348033997063783,
+          "cv_percent": 18.742877748990338
+        },
+        {
+          "feature": "PaperlessBilling",
+          "mean_rank": 8.7,
+          "rank_min": 6,
+          "rank_max": 10,
+          "mean_abs_shap": 0.1045630878010027,
+          "cv_percent": 30.994866954160216
+        },
+        {
+          "feature": "MultipleLines",
+          "mean_rank": 11.3,
+          "rank_min": 8,
+          "rank_max": 15,
+          "mean_abs_shap": 0.06602004056902475,
+          "cv_percent": 35.71828493487322
+        },
+        {
+          "feature": "OnlineBackup",
+          "mean_rank": 12.2,
+          "rank_min": 9,
+          "rank_max": 17,
+          "mean_abs_shap": 0.06448259894154885,
+          "cv_percent": 63.743956184026096
+        },
+        {
+          "feature": "StreamingMovies",
+          "mean_rank": 12.3,
+          "rank_min": 8,
+          "rank_max": 19,
+          "mean_abs_shap": 0.05355061418261026,
+          "cv_percent": 31.496226519400082
+        },
+        {
+          "feature": "SeniorCitizen",
+          "mean_rank": 12.7,
+          "rank_min": 10,
+          "rank_max": 14,
+          "mean_abs_shap": 0.04616061683191516,
+          "cv_percent": 37.37191978592805
+        },
+        {
+          "feature": "StreamingTV",
+          "mean_rank": 12.8,
+          "rank_min": 10,
+          "rank_max": 17,
+          "mean_abs_shap": 0.05001026205664698,
+          "cv_percent": 52.71686708673021
+        },
+        {
+          "feature": "Dependents",
+          "mean_rank": 14.5,
+          "rank_min": 12,
+          "rank_max": 18,
+          "mean_abs_shap": 0.03295010713099214,
+          "cv_percent": 58.8174931465407
+        },
+        {
+          "feature": "gender",
+          "mean_rank": 16.5,
+          "rank_min": 15,
+          "rank_max": 18,
+          "mean_abs_shap": 0.019063787632589292,
+          "cv_percent": 39.28085333965925
+        },
+        {
+          "feature": "DeviceProtection",
+          "mean_rank": 16.5,
+          "rank_min": 15,
+          "rank_max": 18,
+          "mean_abs_shap": 0.019849481436941485,
+          "cv_percent": 51.87338183114483
+        },
+        {
+          "feature": "PhoneService",
+          "mean_rank": 17.2,
+          "rank_min": 15,
+          "rank_max": 19,
+          "mean_abs_shap": 0.01840078882134898,
+          "cv_percent": 50.47597000990513
+        },
+        {
+          "feature": "Partner",
+          "mean_rank": 18.3,
+          "rank_min": 16,
+          "rank_max": 19,
+          "mean_abs_shap": 0.010073386591334653,
+          "cv_percent": 68.60130340311093
+        }
+      ]
+    }
+  },
+  "shap_stability_grouped": {
+    "logreg": {
+      "mean_pairwise_spearman": 0.8940631808278867,
+      "min_pairwise_spearman": 0.8112745098039217,
+      "top_feature_counts": {
+        "tenure_and_charges": 10
+      },
+      "features": [
+        {
+          "feature": "tenure_and_charges",
+          "mean_rank": 1.0,
+          "rank_min": 1,
+          "rank_max": 1,
+          "mean_abs_shap": 0.7767246322498637,
+          "cv_percent": 9.563437099294399
+        },
+        {
+          "feature": "Contract",
+          "mean_rank": 2.0,
+          "rank_min": 2,
+          "rank_max": 2,
+          "mean_abs_shap": 0.49643243723686714,
+          "cv_percent": 8.519024289964246
+        },
+        {
+          "feature": "InternetService",
+          "mean_rank": 3.1,
+          "rank_min": 3,
+          "rank_max": 4,
+          "mean_abs_shap": 0.30390581822493523,
+          "cv_percent": 22.12496127154711
+        },
+        {
+          "feature": "OnlineSecurity",
+          "mean_rank": 4.9,
+          "rank_min": 3,
+          "rank_max": 7,
+          "mean_abs_shap": 0.1847295119326628,
+          "cv_percent": 12.775257793867745
+        },
+        {
+          "feature": "TechSupport",
+          "mean_rank": 5.7,
+          "rank_min": 4,
+          "rank_max": 9,
+          "mean_abs_shap": 0.16942642824238935,
+          "cv_percent": 16.7468895818541
+        },
+        {
+          "feature": "PaperlessBilling",
+          "mean_rank": 5.8,
+          "rank_min": 4,
+          "rank_max": 8,
+          "mean_abs_shap": 0.16545802067726234,
+          "cv_percent": 14.301741161321457
+        },
+        {
+          "feature": "PaymentMethod",
+          "mean_rank": 6.3,
+          "rank_min": 4,
+          "rank_max": 8,
+          "mean_abs_shap": 0.1590379489629793,
+          "cv_percent": 15.36292934463803
+        },
+        {
+          "feature": "MultipleLines",
+          "mean_rank": 8.3,
+          "rank_min": 5,
+          "rank_max": 13,
+          "mean_abs_shap": 0.12552602200603924,
+          "cv_percent": 33.285610149115044
+        },
+        {
+          "feature": "OnlineBackup",
+          "mean_rank": 10.3,
+          "rank_min": 7,
+          "rank_max": 13,
+          "mean_abs_shap": 0.09345175909365896,
+          "cv_percent": 32.97911541653983
+        },
+        {
+          "feature": "StreamingTV",
+          "mean_rank": 10.6,
+          "rank_min": 8,
+          "rank_max": 15,
+          "mean_abs_shap": 0.08625349930109416,
+          "cv_percent": 34.06587921255011
+        },
+        {
+          "feature": "Dependents",
+          "mean_rank": 11.2,
+          "rank_min": 8,
+          "rank_max": 15,
+          "mean_abs_shap": 0.0827465763953114,
+          "cv_percent": 39.26716072740238
+        },
+        {
+          "feature": "StreamingMovies",
+          "mean_rank": 11.6,
+          "rank_min": 8,
+          "rank_max": 16,
+          "mean_abs_shap": 0.07656716186547669,
+          "cv_percent": 36.26268588898585
+        },
+        {
+          "feature": "SeniorCitizen",
+          "mean_rank": 12.5,
+          "rank_min": 10,
+          "rank_max": 15,
+          "mean_abs_shap": 0.06551418328471567,
+          "cv_percent": 18.54811429363265
+        },
+        {
+          "feature": "PhoneService",
+          "mean_rank": 13.4,
+          "rank_min": 11,
+          "rank_max": 15,
+          "mean_abs_shap": 0.05460071800050401,
+          "cv_percent": 30.945648794266052
+        },
+        {
+          "feature": "DeviceProtection",
+          "mean_rank": 14.1,
+          "rank_min": 12,
+          "rank_max": 16,
+          "mean_abs_shap": 0.05210951877515679,
+          "cv_percent": 27.70620987870507
+        },
+        {
+          "feature": "Partner",
+          "mean_rank": 15.3,
+          "rank_min": 11,
+          "rank_max": 17,
+          "mean_abs_shap": 0.03411528549597396,
+          "cv_percent": 60.32778974743555
+        },
+        {
+          "feature": "gender",
+          "mean_rank": 16.9,
+          "rank_min": 16,
+          "rank_max": 17,
+          "mean_abs_shap": 0.01475240935458077,
+          "cv_percent": 53.90978324174491
+        }
+      ]
+    },
+    "lightgbm": {
+      "mean_pairwise_spearman": 0.8931372549019608,
+      "min_pairwise_spearman": 0.7426470588235294,
+      "top_feature_counts": {
+        "Contract": 10
+      },
+      "features": [
+        {
+          "feature": "Contract",
+          "mean_rank": 1.0,
+          "rank_min": 1,
+          "rank_max": 1,
+          "mean_abs_shap": 0.7783262024544697,
+          "cv_percent": 9.387359432293591
+        },
+        {
+          "feature": "tenure_and_charges",
+          "mean_rank": 2.0,
+          "rank_min": 2,
+          "rank_max": 2,
+          "mean_abs_shap": 0.48257152234012723,
+          "cv_percent": 12.927954279619879
+        },
+        {
+          "feature": "OnlineSecurity",
+          "mean_rank": 3.8,
+          "rank_min": 3,
+          "rank_max": 6,
+          "mean_abs_shap": 0.22043867990917204,
+          "cv_percent": 24.43262493525737
+        },
+        {
+          "feature": "InternetService",
+          "mean_rank": 3.8,
+          "rank_min": 3,
+          "rank_max": 5,
+          "mean_abs_shap": 0.22169351568343626,
+          "cv_percent": 13.239131981306063
+        },
+        {
+          "feature": "TechSupport",
+          "mean_rank": 5.2,
+          "rank_min": 4,
+          "rank_max": 9,
+          "mean_abs_shap": 0.15991067063593145,
+          "cv_percent": 36.003561574434876
+        },
+        {
+          "feature": "PaymentMethod",
+          "mean_rank": 6.0,
+          "rank_min": 4,
+          "rank_max": 7,
+          "mean_abs_shap": 0.14348033997063783,
+          "cv_percent": 18.742877748990338
+        },
+        {
+          "feature": "PaperlessBilling",
+          "mean_rank": 6.9,
+          "rank_min": 5,
+          "rank_max": 8,
+          "mean_abs_shap": 0.1045630878010027,
+          "cv_percent": 30.994866954160216
+        },
+        {
+          "feature": "MultipleLines",
+          "mean_rank": 9.3,
+          "rank_min": 6,
+          "rank_max": 13,
+          "mean_abs_shap": 0.06602004056902475,
+          "cv_percent": 35.71828493487322
+        },
+        {
+          "feature": "OnlineBackup",
+          "mean_rank": 10.2,
+          "rank_min": 7,
+          "rank_max": 15,
+          "mean_abs_shap": 0.06448259894154885,
+          "cv_percent": 63.743956184026096
+        },
+        {
+          "feature": "StreamingMovies",
+          "mean_rank": 10.3,
+          "rank_min": 6,
+          "rank_max": 17,
+          "mean_abs_shap": 0.05355061418261026,
+          "cv_percent": 31.496226519400082
+        },
+        {
+          "feature": "SeniorCitizen",
+          "mean_rank": 10.7,
+          "rank_min": 8,
+          "rank_max": 12,
+          "mean_abs_shap": 0.04616061683191516,
+          "cv_percent": 37.37191978592805
+        },
+        {
+          "feature": "StreamingTV",
+          "mean_rank": 10.8,
+          "rank_min": 8,
+          "rank_max": 15,
+          "mean_abs_shap": 0.05001026205664698,
+          "cv_percent": 52.71686708673021
+        },
+        {
+          "feature": "Dependents",
+          "mean_rank": 12.5,
+          "rank_min": 10,
+          "rank_max": 16,
+          "mean_abs_shap": 0.03295010713099214,
+          "cv_percent": 58.8174931465407
+        },
+        {
+          "feature": "gender",
+          "mean_rank": 14.5,
+          "rank_min": 13,
+          "rank_max": 16,
+          "mean_abs_shap": 0.019063787632589292,
+          "cv_percent": 39.28085333965925
+        },
+        {
+          "feature": "DeviceProtection",
+          "mean_rank": 14.5,
+          "rank_min": 13,
+          "rank_max": 16,
+          "mean_abs_shap": 0.019849481436941485,
+          "cv_percent": 51.87338183114483
+        },
+        {
+          "feature": "PhoneService",
+          "mean_rank": 15.2,
+          "rank_min": 13,
+          "rank_max": 17,
+          "mean_abs_shap": 0.01840078882134898,
+          "cv_percent": 50.47597000990513
+        },
+        {
+          "feature": "Partner",
+          "mean_rank": 16.3,
+          "rank_min": 14,
+          "rank_max": 17,
+          "mean_abs_shap": 0.010073386591334653,
+          "cv_percent": 68.60130340311093
+        }
+      ]
+    }
+  }
+}

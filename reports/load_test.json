@@ -1,0 +1,63 @@
+{
+  "model_version": "telco-churn-20261116-d9b7619d",
+  "results": {
+    "/predict": [
+      {
+        "concurrency": 1,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 50.0,
+        "p50_ms": 19.1,
+        "p95_ms": 27.9,
+        "p99_ms": 31.8
+      },
+      {
+        "concurrency": 8,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 30.7,
+        "p50_ms": 258.2,
+        "p95_ms": 335.3,
+        "p99_ms": 366.0
+      },
+      {
+        "concurrency": 32,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 31.7,
+        "p50_ms": 1001.3,
+        "p95_ms": 1286.3,
+        "p99_ms": 1409.8
+      }
+    ],
+    "/explain": [
+      {
+        "concurrency": 1,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 34.3,
+        "p50_ms": 27.8,
+        "p95_ms": 40.8,
+        "p99_ms": 45.4
+      },
+      {
+        "concurrency": 8,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 21.6,
+        "p50_ms": 366.8,
+        "p95_ms": 456.7,
+        "p99_ms": 485.6
+      },
+      {
+        "concurrency": 32,
+        "requests": 1000,
+        "errors": 0,
+        "requests_per_second": 22.7,
+        "p50_ms": 1390.6,
+        "p95_ms": 1738.7,
+        "p99_ms": 1890.1
+      }
+    ]
+  }
+}

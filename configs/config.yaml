@@ -1,0 +1,122 @@
+# All dataset-specific choices are in this file.
+# To use your own data: change `data`, then run `make train`.
+project: telco-churn
+seed: 42
+
+data:
+  path: data/raw/telco_churn.csv
+  url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+  sha256: 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91
+  id_column: customerID
+  target: Churn
+  positive_label: "Yes"
+  negative_label: "No"
+  max_null_fraction: 0.05
+  max_cardinality: 50
+  numeric:            # optional min / max are hard limits for validation
+    tenure: {min: 0}
+    MonthlyCharges: {min: 0}
+    TotalCharges: {min: 0}
+    SeniorCitizen: {min: 0, max: 1}
+  categorical:
+    - gender
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+
+split:
+  strategy: random       # random | time. Use time for real data (set time_column).
+  time_column: null
+  val_size: 0.2
+  test_size: 0.2
+
+search:
+  cv_folds: 5
+  lightgbm_iter: 30      # random-search draws
+  n_jobs: 2
+
+model:
+  monotone: {}           # LightGBM only, for example {tenure: -1}. A domain assumption.
+
+calibration: none        # none | sigmoid (Platt scaling on validation rows)
+
+conformal:
+  alpha: 0.1             # prediction sets with 90% target coverage
+
+selection:
+  # one_se : simplest model whose CV log loss is within 1 standard error of the best
+  # best   : lowest CV log loss
+  # or a model name (logreg / lightgbm) to force it
+  rule: one_se
+
+threshold:
+  policy: max_f1         # max_f1 | min_cost | max_profit (uses `business`)
+  fn_cost: 5.0           # used only with min_cost
+  fp_cost: 1.0
+
+evaluation:
+  n_bootstrap: 2000
+  ci: 0.95
+  slices: [gender, SeniorCitizen]
+  shap_sample: 2000
+
+explain:
+  groups:                # related features: report one SHAP value for the group
+    tenure_and_charges: [tenure, MonthlyCharges, TotalCharges]
+  actionable:            # features that a counterfactual can change, and the allowed values
+    Contract: [Month-to-month, One year, Two year]
+    PaymentMethod: [Electronic check, Mailed check, Bank transfer (automatic), Credit card (automatic)]
+    PaperlessBilling: ["Yes", "No"]
+    TechSupport: ["Yes", "No"]
+    OnlineSecurity: ["Yes", "No"]
+  interaction_sample: 500
+
+business:                # ASSUMPTIONS, not measured. Replace them with your numbers.
+  value_retained: 500
+  offer_cost: 50
+  offer_success_rate: 0.3
+
+gate:                    # a new model is refused if it is worse than the baseline by more
+  max_auc_drop: 0.01
+  max_log_loss_increase: 0.01
+  max_ece: 0.05
+
+survival:
+  duration: tenure
+  exclude: [TotalCharges]   # total charges = tenure x monthly charges: it leaks the duration
+  horizons: [12, 24]
+  alpha: 0.1
+
+uplift:                  # needs data from a RANDOMISED campaign
+  path: data/telco_campaign.csv     # made by scripts/make_telco_campaign.py (SIMULATED effect)
+  treatment: treated
+  outcome: churned
+  outcome_is_good: false
+  true_effect_column: true_effect   # simulated data only. Remove it for real data.
+  folds: 5
+  target_fraction: 0.3
+
+monitoring:
+  psi_bins: 10
+  psi_alert: 0.2
+  min_samples: 300
+
+tracking:
+  enabled: true
+  uri: sqlite:///mlflow.db
+  experiment: telco-churn
+
+paths:
+  models: models
+  reports: reports

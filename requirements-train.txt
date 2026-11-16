@@ -1,0 +1,10 @@
+# Training, reports, tests. Install after requirements.txt.
+mlflow==3.18.0
+pandera==0.36.0
+matplotlib
+scipy
+scikit-survival==0.28.0
+httpx
+pytest
+pytest-cov
+ruff

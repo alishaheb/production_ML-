@@ -1,0 +1,73 @@
+# CD: deploy an image that CI built and pushed.
+#   staging    : automatic after a successful CI run on main
+#   production : needs a person to approve (GitHub: Settings > Environments > production >
+#                Required reviewers)
+# After each deploy: wait for the rollout, run the smoke test, and roll back if it fails.
+# Necessary secrets per environment: KUBE_CONFIG (base64), API_URL, API_KEY.
+name: cd
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Image tag to deploy (commit SHA or model version)
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  TAG: ${{ github.event.inputs.image_tag || github.event.workflow_run.head_sha }}
+
+jobs:
+  staging:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx
+      - name: Deploy
+        run: |
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          cd deploy/k8s/overlays/staging
+          kustomize edit set image churn-ml="$IMAGE:$TAG"
+          kubectl apply -k .
+          kubectl -n churn-ml-staging rollout status deployment/churn-ml --timeout=180s
+      - name: Smoke test
+        run: python scripts/smoke_test.py --url "${{ secrets.API_URL }}" --api-key "${{ secrets.API_KEY }}" --expect-uplift
+      - name: Roll back
+        if: failure()
+        run: KUBECONFIG="$RUNNER_TEMP/kubeconfig" kubectl -n churn-ml-staging rollout undo deployment/churn-ml
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production        # manual approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx
+      - name: Deploy
+        run: |
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          cd deploy/k8s/overlays/production
+          kustomize edit set image churn-ml="$IMAGE:$TAG"
+          kubectl apply -k .
+          kubectl -n churn-ml rollout status deployment/churn-ml --timeout=300s
+      - name: Smoke test
+        run: python scripts/smoke_test.py --url "${{ secrets.API_URL }}" --api-key "${{ secrets.API_KEY }}" --expect-uplift
+      - name: Roll back
+        if: failure()
+        run: KUBECONFIG="$RUNNER_TEMP/kubeconfig" kubectl -n churn-ml rollout undo deployment/churn-ml

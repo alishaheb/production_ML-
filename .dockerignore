@@ -1,0 +1,13 @@
+.git
+data
+mlruns
+mlflow.db
+reports
+logs
+tests
+**/__pycache__
+*.egg-info
+deploy
+reports_*
+models_*
+baselines

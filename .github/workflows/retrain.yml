@@ -1,0 +1,41 @@
+# CT (continuous training): weekly, or by hand. Train both models, apply both gates, and
+# open a pull request that updates the baseline. Merge of that pull request starts CI,
+# which builds the image, and CD, which deploys it. So a person approves each new model.
+name: retrain
+on:
+  schedule:
+    - cron: "17 3 * * 1"      # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-train.txt && pip install -e . --no-deps
+      - run: python -m churn_ml.train --set tracking.enabled=false
+      - run: python -m churn_ml.gate
+      - run: |
+          python scripts/make_telco_campaign.py   # replace with your real campaign data
+          python -m churn_ml.uplift --set tracking.enabled=false --gate
+      - run: python -m churn_ml.robustness --repeats 5
+      - run: cp reports/metrics.json baselines/metrics.json
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: retrain/${{ github.run_id }}
+          title: "Retrained model: new baseline"
+          body: "Both gates passed. Read reports/model_card.md and reports/uplift.json before merge."
+          add-paths: |
+            baselines/metrics.json
+            reports/model_card.md
+            reports/metrics.json
+            reports/uplift.json
+            reports/robustness.json

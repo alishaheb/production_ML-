@@ -1,0 +1,97 @@
+# CI: every push and pull request.
+#   1. lint + tests (synthetic data, no network)
+#   2. train on the real data, quality gates for the churn model and the uplift model
+#   3. build the image, start the container, run the smoke test
+#   4. on main: push the image to GHCR (tags: commit SHA and model version)
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-train.txt && pip install -e . --no-deps
+      - run: ruff check .
+      - run: pytest -q --cov=churn_ml --cov-report=term-missing --cov-fail-under=80
+
+  train:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      model_version: ${{ steps.version.outputs.model_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-train.txt && pip install -e . --no-deps
+      - name: Train the churn model
+        run: python -m churn_ml.train --set tracking.enabled=false
+      - name: Quality gate (churn model against baselines/metrics.json)
+        run: python -m churn_ml.gate
+      - name: Train the uplift model, with its gate
+        run: |
+          python scripts/make_telco_campaign.py   # replace with your real campaign data
+          python -m churn_ml.uplift --set tracking.enabled=false --gate
+      - id: version
+        run: echo "model_version=$(python -c "import json; print(json.load(open('reports/metrics.json'))['metadata']['model_version'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: |
+            models/model_bundle.joblib
+            models/uplift_bundle.joblib
+            reports/
+          retention-days: 30
+
+  image:
+    needs: train
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: model
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx
+      - name: Build
+        run: docker build -t "$IMAGE:${{ github.sha }}" .
+      - name: Start the container and run the smoke test
+        run: |
+          docker run -d --name api -p 8000:8000 -e API_KEYS=ci-key "$IMAGE:${{ github.sha }}"
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          python scripts/smoke_test.py --api-key ci-key --expect-uplift \
+            --expect-version "${{ needs.train.outputs.model_version }}"
+      - if: failure()
+        run: docker logs api
+      - name: Push (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "$IMAGE:${{ github.sha }}" "$IMAGE:${{ needs.train.outputs.model_version }}"
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:${{ needs.train.outputs.model_version }}"

@@ -1,0 +1,126 @@
+{
+  "project": "starbucks-promotion",
+  "metadata": {
+    "model_version": "starbucks-promotion-uplift-20261116-90034acc",
+    "trained_at": "2026-11-16T21:54:13Z",
+    "data_sha256": "2ac9d5c601b134b9b69e742b97d016529c8082f6a611d5b243ab0c5b2ceaf83e",
+    "simulated_effect": false
+  },
+  "method": "T-learner (LightGBM), 5-fold cross-fitting",
+  "evaluation": {
+    "n": 84534,
+    "treated_fraction": 0.5011474672912675,
+    "outcome_rate_control": 0.007564619397676073,
+    "outcome_rate_treated": 0.017019167217448776,
+    "average_benefit": 0.009454547819772702,
+    "business_inputs": {
+      "value": 10.0,
+      "cost": 0.15,
+      "break_even_benefit": 0.015
+    },
+    "qini": {
+      "uplift_model": {
+        "value": 0.002784760064865715,
+        "ci_low": 0.0023487637069422623,
+        "ci_high": 0.0032457743992966507
+      },
+      "response_score": {
+        "value": 0.0026827718976628807,
+        "ci_low": 0.0022438429568257686,
+        "ci_high": 0.0031370931318031306
+      },
+      "random": {
+        "value": 0.0001895565296349272,
+        "ci_low": -0.00022593210536691385,
+        "ci_high": 0.0006539809752605668
+      }
+    },
+    "qini_uplift_minus_naive": {
+      "value": 0.00010198816720283438,
+      "ci_low": -3.135100966779833e-09,
+      "ci_high": 0.0002161884088792508
+    },
+    "profit_gain_per_1000_vs_no_offers": {
+      "offer_to_all": {
+        "value": -55.454521802272964,
+        "fraction_targeted": 1.0,
+        "ci_low": -70.47590765519658,
+        "ci_high": -41.72190849064574
+      },
+      "top_30%_by_response_score": {
+        "value": 19.29287299905247,
+        "fraction_targeted": 0.29999763408805924,
+        "ci_low": 8.793354013082444,
+        "ci_high": 29.10463563128708
+      },
+      "top_30%_by_uplift": {
+        "value": 19.51771617344572,
+        "fraction_targeted": 0.29999763408805924,
+        "ci_low": 9.993027425553041,
+        "ci_high": 29.611359526791354
+      },
+      "uplift_profit_rule": {
+        "value": 20.76495249714734,
+        "fraction_targeted": 0.32327820758511366,
+        "ci_low": 10.667392156281801,
+        "ci_high": 31.14027122341077
+      }
+    },
+    "profit_rule_minus_naive_per_1000": {
+      "value": 1.472079498094871,
+      "ci_low": -2.005540531313502,
+      "ci_high": 5.287892668383137
+    }
+  },
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "Qini of uplift model: lower end of interval > 0",
+        "value": 0.0023487637069422623,
+        "passed": true
+      },
+      {
+        "check": "Profit gain of the rule vs no offers: lower end of interval > 0",
+        "value": 10.667392156281801,
+        "passed": true
+      }
+    ]
+  },
+  "explainability": {
+    "units": "probability",
+    "base_value": 0.008896546784686665,
+    "n_rows": 300,
+    "max_additivity_error": 5.0219270877199795e-09,
+    "importance": [
+      {
+        "feature": "V4",
+        "mean_abs_shap": 0.005497591808206427
+      },
+      {
+        "feature": "V5",
+        "mean_abs_shap": 0.004333381028110681
+      },
+      {
+        "feature": "V3",
+        "mean_abs_shap": 0.0025544580894028453
+      },
+      {
+        "feature": "V1",
+        "mean_abs_shap": 0.0017625008085507328
+      },
+      {
+        "feature": "V2",
+        "mean_abs_shap": 0.001505424539816681
+      },
+      {
+        "feature": "V6",
+        "mean_abs_shap": 0.000641343453333331
+      },
+      {
+        "feature": "V7",
+        "mean_abs_shap": 0.000544678265520041
+      }
+    ]
+  }
+}

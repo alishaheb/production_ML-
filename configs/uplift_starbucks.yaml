@@ -1,0 +1,37 @@
+# Independent check of the uplift code on a public randomised-promotion dataset
+# (Starbucks / Udacity portfolio exercise). I did not write the effect into this data.
+# Its own description says "the experiment simulated by the data", so do not read it as
+# proof about real customers. Features V1-V7 are anonymous. Licence: not stated.
+# Business inputs from the exercise text: product price 10, promotion cost 0.15.
+#   python -m churn_ml.uplift --config configs/uplift_starbucks.yaml
+project: starbucks-promotion
+seed: 42
+data:
+  path: data/external/starbucks_promotion.csv
+  id_column: ID
+  target: purchase
+  positive_label: "1"
+  negative_label: "0"
+  numeric:
+    V2: null
+    V3: null
+  categorical: [V1, V4, V5, V6, V7]
+uplift:
+  path: data/external/starbucks_promotion.csv
+  url: https://raw.githubusercontent.com/joshxinjie/Data_Scientist_Nanodegree/master/starbucks_portfolio_exercise/training.csv
+  sha256: 2ac9d5c601b134b9b69e742b97d016529c8082f6a611d5b243ab0c5b2ceaf83e
+  treatment: Promotion
+  treated_value: "Yes"
+  outcome: purchase
+  outcome_is_good: true
+  folds: 5
+  target_fraction: 0.3
+business:
+  value_retained: 10
+  offer_cost: 0.15
+  offer_success_rate: 0.0     # not used by the uplift module
+tracking:
+  enabled: false
+paths:
+  models: models_starbucks
+  reports: reports_starbucks

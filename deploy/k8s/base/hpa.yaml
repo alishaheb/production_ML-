@@ -1,0 +1,14 @@
+# One worker gave 30 to 50 requests per second in the load test. Scale on CPU.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: churn-ml
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: churn-ml}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
