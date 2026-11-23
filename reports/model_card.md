@@ -1,7 +1,7 @@
 # Model card: telco-churn
 
-- Model version: `telco-churn-20261116-d9b7619d`
-- Trained (UTC): 2026-11-16T02:42:37Z
+- Model version: `telco-churn-20261123-2e48a125`
+- Trained (UTC): 2026-11-23T12:52:11Z
 - Champion: **logreg**. Reason: simpler model; its CV log loss 0.4142 is within 1 SE of the best (lightgbm: 0.4109 + 0.0066).
 - Parameters: `{'C': 1.0}`
 - Data: 7043 rows, positive rate 0.265, sha256 `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`
