@@ -1,8 +1,8 @@
 {
   "project": "telco-churn",
   "metadata": {
-    "model_version": "telco-churn-uplift-20261116-3c7724fc",
-    "trained_at": "2026-11-16T21:53:26Z",
+    "model_version": "telco-churn-uplift-20261130-6aeb9aba",
+    "trained_at": "2026-11-30T13:48:19Z",
     "data_sha256": "bfb4845a162b40c9dfa88f496187bb5158c21bb1998719a784a459b14b4e3eb3",
     "simulated_effect": true
   },

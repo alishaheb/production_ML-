@@ -2,10 +2,10 @@
   "project": "telco-churn",
   "seed": 42,
   "metadata": {
-    "model_version": "telco-churn-20261116-d9b7619d",
-    "trained_at": "2026-11-16T02:42:37Z",
+    "model_version": "telco-churn-20261130-2e48a125",
+    "trained_at": "2026-11-30T13:48:11Z",
     "champion": "logreg",
-    "git_commit": null,
+    "git_commit": "0259c7e",
     "data_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
     "versions": {
       "python": "3.13.18",
