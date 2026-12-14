@@ -1,7 +1,7 @@
 # Model card: telco-churn
 
-- Model version: `telco-churn-20261116-d9b7619d`
-- Trained (UTC): 2026-11-16T02:42:37Z
+- Model version: `telco-churn-20261214-2e48a125`
+- Trained (UTC): 2026-12-14T19:25:28Z
 - Champion: **logreg**. Reason: simpler model; its CV log loss 0.4142 is within 1 SE of the best (lightgbm: 0.4109 + 0.0066).
 - Parameters: `{'C': 1.0}`
 - Data: 7043 rows, positive rate 0.265, sha256 `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`
@@ -61,7 +61,7 @@ The success rate is a causal quantity. Only an experiment can measure it (see `u
 ## Explainability (SHAP)
 
 - Explainer: LinearExplainer (background = training mean). Units: log-odds.
-- Local accuracy check: max |logit(p) - (base + sum of SHAP)| = 1.78e-15 on 1409 test rows.
+- Local accuracy check: max |logit(p) - (base + sum of SHAP)| = 2.00e-15 on 1409 test rows.
 - Agreement with permutation importance (Spearman rank correlation): 0.92.
 
 | Rank | Feature | Mean abs SHAP | Permutation importance (log loss increase) |
